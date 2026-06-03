@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradient Background</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+
+      /* Main gradient */
+      background:
+      radial-gradient(circle at top left,
+      rgba(255,0,200,0.5),
+      transparent 30%),
+
+      radial-gradient(circle at bottom center,
+      rgba(0,170,255,0.4),
+      transparent 25%),
+
+      linear-gradient(135deg,
+      #12003b,
+      #1d0052,
+      #0a0f4f);
+
+      overflow:hidden;
+    }
+
+    /* Optional blur glow effect */
+    body::before{
+      content:"";
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:purple;
+      filter:blur(150px);
+      top:-150px;
+      left:-100px;
+      opacity:0.5;
+    }
+
+    body::after{
+      content:"";
+      position:absolute;
+      width:400px;
+      height:400px;
+      background:cyan;
+      filter:blur(140px);
+      bottom:-120px;
+      right:-100px;
+      opacity:0.4;
+    }
+  </style>
+</head>
+
+<body>
+
+</body>
+</html>

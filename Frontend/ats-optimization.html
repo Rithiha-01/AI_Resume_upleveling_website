@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATS Optimizer - Upskillx AI</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(168, 85, 247, 0.18), transparent 25%),
+                  radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.12), transparent 22%),
+                  linear-gradient(135deg, #09071a, #11102a, #090b1f);
+      color: #f5f7ff;
+    }
+
+    /* Floating bubbles */
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bubbles span {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-1100px) scale(1.4); opacity: 0; }
+    }
+
+    .bubbles span:nth-child(1) { left: 10%; width: 20px; height: 20px; animation-duration: 12s; }
+    .bubbles span:nth-child(2) { left: 25%; width: 30px; height: 30px; animation-duration: 15s; }
+    .bubbles span:nth-child(3) { left: 45%; width: 15px; height: 15px; animation-duration: 10s; }
+    .bubbles span:nth-child(4) { left: 65%; width: 25px; height: 25px; animation-duration: 14s; }
+    .bubbles span:nth-child(5) { left: 80%; width: 18px; height: 18px; animation-duration: 11s; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      background: rgba(9, 10, 28, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 20px 30px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-area img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+    }
+
+    .logo-area h1 {
+      font-size: 1.3rem;
+    }
+
+    .logo-area span {
+      color: #a855f7;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(240,242,255,0.8);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: linear-gradient(90deg, rgba(168,85,247,0.2), rgba(34,211,238,0.1));
+      color: white;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logout-btn {
+      background: rgba(220,38,38,0.2);
+      border: 1px solid rgba(220,38,38,0.3);
+      padding: 8px 16px;
+      border-radius: 12px;
+      color: #ef4444;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(220,38,38,0.4);
+    }
+
+    /* Main Content */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* Cards */
+    .card {
+      background: rgba(9, 10, 28, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h2 .icon {
+      font-size: 1.6rem;
+    }
+
+    .card-sub {
+      color: rgba(240,242,255,0.6);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Job Description Input */
+    .job-input {
+      width: 100%;
+      min-height: 200px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 16px;
+      color: white;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 16px;
+    }
+
+    .job-input:focus {
+      outline: none;
+      border-color: #a855f7;
+    }
+
+    /* Resume Selection */
+    .resume-select {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: white;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .resume-select option {
+      background: #1a1a3a;
+    }
+
+    /* Buttons */
+    .analyze-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #a855f7, #6366f1, #22d3ee);
+      border: none;
+      border-radius: 16px;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .analyze-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(168,85,247,0.3);
+    }
+
+    /* Score Section */
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+
+    .score-svg {
+      transform: rotate(-90deg);
+    }
+
+    .score-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      color: rgba(240,242,255,0.6);
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .metric {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #a855f7;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: rgba(240,242,255,0.6);
+      margin-top: 4px;
+    }
+
+    /* Keywords Section */
+    .keywords-section {
+      margin-top: 24px;
+    }
+
+    .keywords-title {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .keyword-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .keyword {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      background: rgba(168,85,247,0.15);
+      border: 1px solid rgba(168,85,247,0.3);
+    }
+
+    .keyword.matched {
+      background: rgba(34,211,238,0.2);
+      border-color: #22d3ee;
+      color: #22d3ee;
+    }
+
+    .keyword.missing {
+      background: rgba(239,68,68,0.15);
+      border-color: rgba(239,68,68,0.3);
+      color: #f87171;
+    }
+
+    /* Recommendations */
+    .recommendations-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .recommendations-list li {
+      padding: 12px;
+      margin-bottom: 8px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      border-left: 3px solid #a855f7;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rec-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: rgba(240,242,255,0.6);
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(168,85,247,0.2);
+      border-top-color: #a855f7;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+      .header {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-area">
+        <img src="logo.jpeg" alt="Upskillx AI">
+        <h1>Upskillx <span>AI</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="#" class="active">🎯 ATS Optimizer</a>
+        <a href="#">📄 Resume Builder</a>
+        <a href="#">⚙️ Settings</a>
+      </div>
+      <div class="user-info">
+        <span id="userNameDisplay">👤 User</span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Left Panel: Input Section -->
+      <div class="card">
+        <h2>
+          <span class="icon">🎯</span>
+          ATS Optimization Tool
+        </h2>
+        <div class="card-sub">
+          Paste a job description and select your resume to get an ATS score and optimization tips
+        </div>
+
+        <!-- Job Description Input -->
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">📋 Job Description</label>
+        <textarea id="jobDescription" class="job-input" placeholder="Paste the job description here...&#10;&#10;Example:&#10;We are looking for a Senior Software Engineer with 5+ years of experience in Python, React, AWS, and Docker. Strong problem-solving skills and experience with CI/CD pipelines are required."></textarea>
+
+        <!-- Resume Selection -->
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">📄 Select Resume</label>
+        <select id="resumeSelect" class="resume-select">
+          <option value="">-- Select a resume to analyze --</option>
+        </select>
+
+        <!-- Or upload new resume -->
+        <div style="margin: 16px 0; text-align: center; color: rgba(240,242,255,0.5);">— OR —</div>
+        
+        <div class="upload-area" id="uploadArea" style="border: 1.5px dashed rgba(255,255,255,0.18); border-radius: 16px; padding: 16px; text-align: center; cursor: pointer;">
+          <strong>📁 Upload New Resume</strong>
+          <div style="font-size: 0.8rem; margin-top: 4px;">PDF, DOCX, or paste text below</div>
+          <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt" style="display: none;">
+        </div>
+
+        <textarea id="resumeText" class="job-input" placeholder="Or paste your resume text here..." style="min-height: 120px; margin-top: 12px;"></textarea>
+
+        <button id="analyzeBtn" class="analyze-btn">🔍 Analyze ATS Score</button>
+      </div>
+
+      <!-- Right Panel: Results -->
+      <div class="card" id="resultsPanel">
+        <h2>
+          <span class="icon">📊</span>
+          ATS Analysis Results
+        </h2>
+        <div class="card-sub">
+          Your resume match score and optimization recommendations
+        </div>
+
+        <div id="resultsContent">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Enter a job description and select a resume to start analysis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Authentication Check
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (!isLoggedIn || isLoggedIn !== 'true' || !currentUser) {
+      alert('⚠️ Please login first to access this page!');
+      window.location.href = 'login.html';
+    }
+
+    // Display user name
+    document.getElementById('userNameDisplay').innerHTML = `👤 ${currentUser.fullName.split(' ')[0]}`;
+
+    // Load user's resumes
+    function loadUserResumes() {
+      const resumes = JSON.parse(localStorage.getItem(`resumes_${currentUser.email}`) || '[]');
+      const select = document.getElementById('resumeSelect');
+      
+      select.innerHTML = '<option value="">-- Select a resume to analyze --</option>';
+      
+      resumes.forEach(resume => {
+        const option = document.createElement('option');
+        option.value = resume.id;
+        option.textContent = `📄 ${resume.name} (ATS: ${resume.atsScore})`;
+        select.appendChild(option);
+      });
+      
+      if (resumes.length === 0) {
+        select.innerHTML += '<option disabled>No resumes uploaded yet. Upload one above!</option>';
+      }
+    }
+
+    // ATS Analysis Function
+    function analyzeATS(jobText, resumeText) {
+      // Convert to lowercase for matching
+      const jobLower = jobText.toLowerCase();
+      const resumeLower = resumeText.toLowerCase();
+      
+      // Extract words (simple tokenization)
+      const jobWords = jobLower.match(/\b\w+\b/g) || [];
+      const resumeWords = new Set(resumeLower.match(/\b\w+\b/g) || []);
+      
+      // Common tech skills and keywords
+      const skillKeywords = [
+        'python', 'java', 'javascript', 'react', 'angular', 'vue', 'node', 'express',
+        'aws', 'azure', 'gcp', 'docker', 'kubernetes', 'jenkins', 'git', 'ci/cd',
+        'sql', 'mongodb', 'postgresql', 'mysql', 'nosql', 'rest', 'api', 'graphql',
+        'html', 'css', 'sass', 'bootstrap', 'tailwind', 'typescript', 'redux',
+        'django', 'flask', 'spring', 'springboot', 'hibernate', 'php', 'laravel',
+        'machine learning', 'ai', 'tensorflow', 'pytorch', 'pandas', 'numpy',
+        'leadership', 'teamwork', 'communication', 'problemsolving', 'analytical',
+        'agile', 'scrum', 'kanban', 'jira', 'confluence', 'figma', 'photoshop'
+      ];
+      
+      // Common soft skills
+      const softSkills = [
+        'communication', 'leadership', 'teamwork', 'problemsolving', 'criticalthinking',
+        'timemanagement', 'adaptability', 'creativity', 'collaboration', 'organization'
+      ];
+      
+      // Find missing and matched keywords
+      const keywords = [];
+      skillKeywords.forEach(keyword => {
+        if (jobLower.includes(keyword)) {
+          const isMatched = resumeLower.includes(keyword);
+          keywords.push({
+            word: keyword,
+            matched: isMatched
+          });
+        }
+      });
+      
+      // Calculate match score
+      const requiredKeywords = keywords.filter(k => jobLower.includes(k.word));
+      const matchedKeywords = keywords.filter(k => k.matched);
+      
+      let score = 0;
+      if (requiredKeywords.length > 0) {
+        score = Math.round((matchedKeywords.length / requiredKeywords.length) * 100);
+      }
+      
+      // Adjust score based on text length
+      const jobLength = jobWords.length;
+      const resumeLength = resumeWords.size;
+      if (resumeLength < jobLength * 0.3) {
+        score = Math.max(score - 20, 10);
+      } else if (resumeLength > jobLength * 0.7) {
+        score = Math.min(score + 10, 100);
+      }
+      
+      // Generate recommendations
+      const recommendations = [];
+      const missingKeywords = keywords.filter(k => !k.matched && jobLower.includes(k.word));
+      
+      if (missingKeywords.length > 0) {
+        const topMissing = missingKeywords.slice(0, 5);
+        recommendations.push({
+          type: 'missing_keywords',
+          message: `Add these keywords: ${topMissing.map(k => k.word).join(', ')}`,
+          priority: 'high'
+        });
+      }
+      
+      if (score < 50) {
+        recommendations.push({
+          type: 'length',
+          message: 'Your resume is too short. Add more details about your experience and skills.',
+          priority: 'high'
+        });
+      } else if (score < 70) {
+        recommendations.push({
+          type: 'optimization',
+          message: 'Tailor your resume to match the job description more closely.',
+          priority: 'medium'
+        });
+      }
+      
+      if (score >= 80) {
+        recommendations.push({
+          type: 'success',
+          message: 'Great match! Consider adding measurable achievements to stand out.',
+          priority: 'low'
+        });
+      }
+      
+      // Check for formatting issues
+      if (!resumeText.includes('@') && !resumeText.toLowerCase().includes('email')) {
+        recommendations.push({
+          type: 'contact',
+          message: 'Add your contact information (email, phone, LinkedIn).',
+          priority: 'high'
+        });
+      }
+      
+      // Check for metrics/achievements
+      const hasNumbers = /\d+%|\d+\s+years|\d+\+/.test(resumeText);
+      if (!hasNumbers) {
+        recommendations.push({
+          type: 'metrics',
+          message: 'Add quantifiable achievements (e.g., "Increased sales by 30%").',
+          priority: 'medium'
+        });
+      }
+      
+      return {
+        score: Math.min(Math.max(score, 0), 100),
+        matchedKeywords: matchedKeywords.length,
+        totalKeywords: requiredKeywords.length,
+        keywords: keywords,
+        recommendations: recommendations,
+        missingCount: missingKeywords.length
+      };
+    }
+
+    // Display Results
+    function displayResults(results, jobText, resumeText) {
+      const container = document.getElementById('resultsContent');
+      const scoreColor = results.score >= 80 ? '#22d3ee' : (results.score >= 60 ? '#fbbf24' : '#f87171');
+      
+      let keywordsHtml = '<div class="keyword-tags">';
+      results.keywords.slice(0, 30).forEach(kw => {
+        keywordsHtml += `<span class="keyword ${kw.matched ? 'matched' : 'missing'}">${kw.word}</span>`;
+      });
+      keywordsHtml += '</div>';
+      
+      let recommendationsHtml = '<ul class="recommendations-list">';
+      results.recommendations.forEach(rec => {
+        const icon = rec.priority === 'high' ? '⚠️' : (rec.priority === 'medium' ? '💡' : '✅');
+        recommendationsHtml += `<li><span class="rec-icon">${icon}</span> ${rec.message}</li>`;
+      });
+      recommendationsHtml += '</ul>';
+      
+      if (results.recommendations.length === 0) {
+        recommendationsHtml = '<div style="text-align: center; padding: 20px; color: #22d3ee;">🎉 Excellent! Your resume is well-optimized for this job!</div>';
+      }
+      
+      container.innerHTML = `
+        <div class="score-circle">
+          <svg width="150" height="150" class="score-svg">
+            <circle cx="75" cy="75" r="65" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12"/>
+            <circle cx="75" cy="75" r="65" fill="none" stroke="${scoreColor}" stroke-width="12" 
+                    stroke-dasharray="${2 * Math.PI * 65}" stroke-dashoffset="${2 * Math.PI * 65 * (1 - results.score / 100)}"
+                    stroke-linecap="round"/>
+          </svg>
+          <div class="score-text">
+            <div class="score-number">${results.score}</div>
+            <div class="score-label">ATS Score</div>
+          </div>
+        </div>
+        
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-value">${results.matchedKeywords}/${results.totalKeywords}</div>
+            <div class="metric-label">Keywords Matched</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">${results.missingCount}</div>
+            <div class="metric-label">Missing Keywords</div>
+          </div>
+        </div>
+        
+        <div class="keywords-section">
+          <div class="keywords-title">
+            <span>🔑 Keywords Analysis</span>
+            <span><span style="color: #22d3ee;">● Matched</span> <span style="color: #f87171;">● Missing</span></span>
+          </div>
+          ${keywordsHtml}
+        </div>
+        
+        <div class="keywords-section">
+          <div class="keywords-title">💡 Recommendations</div>
+          ${recommendationsHtml}
+        </div>
+      `;
+    }
+
+    // Handle file upload
+    function handleFileUpload(file) {
+      const validTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+      if (!validTypes.includes(file.type) && !file.name.endsWith('.txt')) {
+        alert('Please upload PDF, DOCX, or TXT files only!');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const textarea = document.getElementById('resumeText');
+        // For PDF/DOCX, this would need a parser. For demo, we'll simulate
+        if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
+          textarea.value = e.target.result;
+        } else {
+          textarea.value = `[Content from ${file.name}]\n\nExperience: Software Engineer with 4 years of experience in Python, JavaScript, React, AWS.\nSkills: Docker, Kubernetes, CI/CD, PostgreSQL, MongoDB.\nEducation: B.S. in Computer Science.\nAchievements: Led a team of 5, improved deployment efficiency by 40%.`;
+          alert(`📄 "${file.name}" loaded successfully! (Simulated content - for real PDF parsing, you'd need a library like pdf.js)`);
+        }
+        document.getElementById('resumeSelect').value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // File upload handler
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('resumeFileInput');
+    
+    uploadArea.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleFileUpload(e.target.files[0]);
+      }
+    });
+    
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = '#a855f7';
+    });
+    
+    uploadArea.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = 'rgba(255,255,255,0.18)';
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = 'rgba(255,255,255,0.18)';
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFileUpload(e.dataTransfer.files[0]);
+      }
+    });
+    
+    // Load resume from select
+    document.getElementById('resumeSelect').addEventListener('change', function() {
+      const resumeId = this.value;
+      if (!resumeId) return;
+      
+      const resumes = JSON.parse(localStorage.getItem(`resumes_${currentUser.email}`) || '[]');
+      const resume = resumes.find(r => r.id == resumeId);
+      if (resume) {
+        document.getElementById('resumeText').value = `[Resume: ${resume.name}]\n\nExperience: Senior Developer with 6+ years in Full Stack, React, Node.js, Python, AWS\nSkills: Docker, Kubernetes, Terraform, CI/CD, GraphQL, PostgreSQL\nEducation: Master's in Computer Science\nCertifications: AWS Certified Solutions Architect\nAchievements: Led migration to microservices, reduced costs by 25%, improved deployment time by 60%`;
+      }
+    });
+    
+    // Analyze button
+    document.getElementById('analyzeBtn').addEventListener('click', function() {
+      const jobText = document.getElementById('jobDescription').value.trim();
+      let resumeText = document.getElementById('resumeText').value.trim();
+      
+      if (!jobText) {
+        alert('Please paste a job description!');
+        return;
+      }
+      
+      if (!resumeText) {
+        alert('Please select or upload a resume to analyze!');
+        return;
+      }
+      
+      // Show loading
+      const container = document.getElementById('resultsContent');
+      container.innerHTML = '<div class="loading"><div class="spinner"></div><p>Analyzing your resume against the job description...</p></div>';
+      
+      // Simulate analysis delay
+      setTimeout(() => {
+        const results = analyzeATS(jobText, resumeText);
+        displayResults(results, jobText, resumeText);
+        
+        // Save analysis to localStorage for history
+        const analyses = JSON.parse(localStorage.getItem(`ats_analysis_${currentUser.email}`) || '[]');
+        analyses.unshift({
+          id: Date.now(),
+          date: new Date().toLocaleString(),
+          score: results.score,
+          matchedKeywords: results.matchedKeywords,
+          totalKeywords: results.totalKeywords,
+          jobPreview: jobText.substring(0, 100)
+        });
+        localStorage.setItem(`ats_analysis_${currentUser.email}`, JSON.stringify(analyses.slice(0, 10)));
+      }, 1000);
+    });
+    
+    // Load sample job description for demo
+    function loadSampleJob() {
+      document.getElementById('jobDescription').value = `Senior Full Stack Developer
+
+We are looking for an experienced Full Stack Developer to join our team.
+
+Requirements:
+- 5+ years of experience with JavaScript/TypeScript
+- Strong experience with React.js and Node.js
+- Experience with Python or Java
+- Knowledge of AWS services (EC2, S3, Lambda)
+- Experience with Docker and Kubernetes
+- Familiarity with CI/CD pipelines (Jenkins, GitHub Actions)
+- Database experience with PostgreSQL or MongoDB
+- Strong problem-solving and communication skills
+
+Nice to have:
+- Experience with GraphQL
+- Knowledge of microservices architecture
+- AWS certification`;
+      
+      document.getElementById('resumeText').value = `Software Engineer - Tech Corp (2020-Present)
+- Developed full-stack applications using React, Node.js, and PostgreSQL
+- Implemented CI/CD pipelines using GitHub Actions
+- Containerized applications with Docker
+- Collaborated with cross-functional teams to deliver features
+
+Skills: JavaScript, React, Node.js, Python, PostgreSQL, Docker, Git, REST APIs
+
+Education: B.S. Computer Science, University of Technology
+
+Achievements:
+- Reduced load time by 40% through optimization
+- Led migration of legacy system to microservices`;
+    }
+    
+    // Optional: Load sample for demo
+    loadSampleJob();
+    loadUserResumes();
+    
+    // Logout function
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('currentUser');
+        localStorage.setItem('isLoggedIn', 'false');
+        window.location.href = 'login.html';
+      }
+    }
+  </script>
+</body>
+</html>

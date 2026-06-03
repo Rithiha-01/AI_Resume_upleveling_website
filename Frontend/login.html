@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upskillx AI - Login</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <style>
+    :root {
+      --bg-dark-1: #0f0229;
+      --bg-dark-2: #17063d;
+      --bg-dark-3: #0a103f;
+      --card: rgba(255,255,255,0.95);
+      --text-dark: #17163d;
+      --muted: #7d7c96;
+      --accent1: #a855f7;
+      --accent2: #6366f1;
+      --accent3: #22d3ee;
+      --line: rgba(20, 18, 51, 0.12);
+      --shadow: 0 34px 90px rgba(10, 6, 40, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #f8f7ff;
+      background:
+        radial-gradient(circle at 14% 14%, rgba(255, 0, 200, 0.24), transparent 20%),
+        radial-gradient(circle at 78% 18%, rgba(34, 211, 238, 0.16), transparent 20%),
+        radial-gradient(circle at 55% 92%, rgba(99, 102, 241, 0.22), transparent 26%),
+        linear-gradient(135deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 48%, var(--bg-dark-3) 100%);
+    }
+
+    .shell {
+      width: min(1300px, 100%);
+      min-height: 760px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .promo {
+      position: relative;
+      padding: 34px 34px 28px;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(168, 85, 247, 0.34), transparent 26%),
+        radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.16), transparent 20%),
+        radial-gradient(circle at 48% 88%, rgba(99, 102, 241, 0.22), transparent 28%),
+        linear-gradient(180deg, rgba(22, 9, 58, 0.98) 0%, rgba(10, 6, 40, 0.98) 100%);
+      color: #f8f7ff;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 46px;
+      user-select: none;
+    }
+
+    .brand img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 14px;
+      filter:
+        drop-shadow(0 0 10px rgba(168, 85, 247, 0.45))
+        drop-shadow(0 0 16px rgba(34, 211, 238, 0.22));
+    }
+
+    .brand-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #f3f0ff;
+    }
+
+    .brand-name span {
+      color: #b58cff;
+    }
+
+    .promo h1 {
+      font-size: clamp(2.2rem, 4vw, 4.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 11ch;
+      margin-top: 8px;
+    }
+
+    .promo h1 .accent {
+      background: linear-gradient(90deg, #b36bff 0%, #7c3aed 46%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .promo p {
+      margin-top: 18px;
+      max-width: 44ch;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: rgba(235, 232, 255, 0.82);
+    }
+
+    .hero-art {
+      position: relative;
+      margin: 42px auto 24px;
+      width: min(100%, 430px);
+      aspect-ratio: 1 / 1.05;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.28), transparent 62%);
+      filter: blur(10px);
+      top: 8%;
+      right: 6%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.28), transparent 62%);
+      filter: blur(10px);
+      bottom: 18%;
+      left: 4%;
+      animation: float 7.5s ease-in-out infinite reverse;
+    }
+
+    .resume-card {
+      position: relative;
+      width: 250px;
+      height: 350px;
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(180deg, #fdfdff 0%, #eef0ff 100%);
+      box-shadow:
+        0 22px 45px rgba(74, 32, 149, 0.48),
+        0 0 0 2px rgba(214, 188, 255, 0.18) inset;
+      transform: translateY(8px) rotate(-2deg);
+      color: #1f1842;
+    }
+
+    .resume-card .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #22d3ee);
+      margin-bottom: 14px;
+      box-shadow: 0 0 0 10px rgba(124, 58, 237, 0.12);
+    }
+
+    .resume-line {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(58, 47, 111, 0.1);
+      margin: 12px 0;
+    }
+
+    .resume-line.short { width: 58%; }
+    .resume-line.med { width: 76%; }
+    .resume-line.long { width: 92%; }
+
+    .badge-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      justify-content: center;
+    }
+
+    .badge {
+      min-width: 120px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: rgba(242, 239, 255, 0.9);
+      box-shadow: 0 0 24px rgba(132, 94, 247, 0.1);
+      backdrop-filter: blur(10px);
+      font-size: 0.94rem;
+    }
+
+    .badge strong {
+      display: block;
+      margin-top: 6px;
+      color: #73f7d5;
+      font-size: 1.02rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .feature {
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      text-align: center;
+      color: rgba(238, 236, 255, 0.84);
+      font-size: 0.92rem;
+    }
+
+    .feature .icon {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(168,85,247,0.35), rgba(34,211,238,0.3));
+      box-shadow: 0 0 16px rgba(124,58,237,0.2);
+      font-size: 1rem;
+    }
+
+    .login {
+      background: rgba(255,255,255,0.96);
+      padding: 64px 56px;
+      display: grid;
+      align-content: center;
+      color: var(--text-dark);
+    }
+
+    .login h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .login .sub {
+      color: var(--muted);
+      margin-bottom: 34px;
+      font-size: 1.02rem;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #37355a;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap span {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7e7ea3;
+      font-size: 1.02rem;
+      pointer-events: none;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 58px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      outline: none;
+      padding: 0 18px 0 48px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text-dark);
+      transition: 0.25s ease;
+    }
+
+    .input-wrap input:focus {
+      border-color: rgba(124, 58, 237, 0.35);
+      box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.08);
+    }
+
+    .password-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 12px;
+    }
+
+    .password-row a,
+    .foot a {
+      color: #7c3aed;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .primary-btn,
+    .social-btn {
+      width: 100%;
+      height: 58px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .primary-btn {
+      margin-top: 18px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      color: #fff;
+      box-shadow:
+        0 10px 26px rgba(99, 102, 241, 0.34),
+        0 0 20px rgba(124, 58, 237, 0.30),
+        0 0 34px rgba(34, 211, 238, 0.20);
+    }
+
+    .social-btn {
+      background: #fff;
+      color: #272744;
+      border: 1px solid #e5e1f1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(25, 14, 70, 0.05);
+    }
+
+    .social-btn:hover,
+    .primary-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 26px 0 18px;
+      color: #9a98b4;
+      font-size: 0.95rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e8e4f4;
+    }
+
+    .socials {
+      display: grid;
+      gap: 14px;
+    }
+
+    .social-btn img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .foot {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Error message styling */
+    .error-message {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      text-align: center;
+      border-left: 3px solid #dc2626;
+    }
+
+    .success-message {
+      background: #e6f7e6;
+      color: #16a34a;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      text-align: center;
+      border-left: 3px solid #16a34a;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @media (max-width: 980px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .promo {
+        padding-bottom: 42px;
+      }
+
+      .login {
+        padding: 44px 24px 48px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .resume-card {
+        width: min(100%, 280px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="promo">
+      <div class="brand">
+        <img src="logo.jpeg" alt="Upskillx AI logo" />
+        <div class="brand-name">Upskillx <span>AI</span></div>
+      </div>
+
+      <h1>
+        AI-Powered
+        <span class="accent">Resume Enhancement</span>
+        for a Better Tomorrow
+      </h1>
+      <p>
+        Upskillx AI helps users build stronger resumes, optimize ATS score,
+        and generate professional content for better job opportunities.
+      </p>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="resume-card">
+          <div class="avatar"></div>
+          <div class="resume-line long"></div>
+          <div class="resume-line med"></div>
+          <div class="resume-line short"></div>
+          <div class="resume-line long" style="margin-top: 22px;"></div>
+          <div class="resume-line med"></div>
+          <div class="resume-line short"></div>
+          <div class="resume-line long" style="margin-top: 22px;"></div>
+          <div class="resume-line med"></div>
+          <div class="resume-line short"></div>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <div class="badge">ATS Score <strong>92/100</strong></div>
+        <div class="badge">AI Suggestions <strong>Smart</strong></div>
+        <div class="badge">Resume Quality <strong>Excellent</strong></div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="icon">📄</div>
+          AI Resume Builder
+        </div>
+        <div class="feature">
+          <div class="icon">✨</div>
+          ATS Optimization
+        </div>
+        <div class="feature">
+          <div class="icon">📈</div>
+          Smart Insights
+        </div>
+      </div>
+    </section>
+
+    <section class="login">
+      <h2>Welcome Back!</h2>
+      <p class="sub">Login to continue your journey with Upskillx AI</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email Address</label>
+          <div class="input-wrap">
+            <span>✉</span>
+            <input id="email" type="email" placeholder="Enter your email" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span>🔒</span>
+            <input id="password" type="password" placeholder="Enter your password" required />
+          </div>
+        </div>
+
+        <div class="password-row">
+          <span></span>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="primary-btn">Login</button>
+
+        <!-- Message container for errors/success -->
+        <div id="messageContainer"></div>
+
+        <div class="divider">or continue with</div>
+
+        <div class="socials">
+          <button type="button" class="social-btn">
+            <img src="https://www.google.com/favicon.ico" alt="Google" />
+            Continue with Google
+          </button>
+
+          <button type="button" class="social-btn">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" />
+            Continue with LinkedIn
+          </button>
+        </div>
+      </form>
+
+      <div class="foot">
+        Don't have an account? <a href="register.html" id="signupLink">Sign up</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Get form elements
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const messageContainer = document.getElementById('messageContainer');
+    const signupLink = document.getElementById('signupLink');
+
+    // Function to show messages
+    function showMessage(message, type) {
+      messageContainer.innerHTML = `<div class="${type}-message">${message}</div>`;
+      // Auto clear after 3 seconds
+      setTimeout(() => {
+        if (messageContainer.innerHTML.includes(message)) {
+          messageContainer.innerHTML = '';
+        }
+      }, 3000);
+    }
+
+    // Handle Login
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      
+      // Basic validation
+      if (!email || !password) {
+        showMessage('❌ Please enter both email and password', 'error');
+        return;
+      }
+      
+      // Get registered users from localStorage
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      
+      // Check if user exists with matching email and password
+      const foundUser = users.find(user => user.email === email && user.password === password);
+      
+      if (foundUser) {
+        // Login successful
+        // Store current logged-in user session
+        localStorage.setItem('currentUser', JSON.stringify(foundUser));
+        localStorage.setItem('isLoggedIn', 'true');
+        
+        showMessage(`✅ Login successful! Welcome back, ${foundUser.fullName}! Redirecting...`, 'success');
+        
+        // Redirect to dashboard after 1.5 seconds
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+      } else {
+        // Login failed - check if email exists but wrong password
+        const emailExists = users.some(user => user.email === email);
+        
+        if (emailExists) {
+          showMessage('❌ Wrong password! Please try again.', 'error');
+        } else {
+          showMessage('❌ Account not found! Please sign up first.', 'error');
+        }
+        
+        // Clear password field for security
+        passwordInput.value = '';
+      }
+    });
+    
+    // Redirect to Register page when clicking Sign Up
+    signupLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.href = 'register.html';
+    });
+    
+    // Check if user is already logged in (optional)
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn === 'true') {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (currentUser) {
+        // Auto redirect to dashboard if already logged in
+        showMessage(`🔐 You're already logged in as ${currentUser.email}. Redirecting...`, 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+      }
+    }
+  </script>
+</body>
+</html>
